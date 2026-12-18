@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a74">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="همراه زایمان">
+<title>همراه زایمان — برنامه روزبه‌روز پدر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12303b;--mut:#5d747b;--line:#d5e1de;--teal:#1f7a74;--teal2:#d9eeeb;--sun:#e9a23b;--warn:#b3402f;--warn2:#f9e4df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1d23;--card:#142a32;--ink:#e6f1ef;--mut:#93aeb4;--line:#24414a;--teal:#4fc3b9;--teal2:#173a3e;--sun:#f2b24f;--warn:#f08c7a;--warn2:#3a2420;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;line-height:1.8;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--ink);color:#eaf4f2;border-radius:28px;padding:22px}
+@media(prefers-color-scheme:dark){header{background:var(--card);border:1px solid var(--line)}}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.14)}
+.ring .fg{stroke:var(--sun);stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .7s cubic-bezier(.3,.8,.3,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;font-weight:800}
+.ring b small{font-size:15px;font-weight:500;margin-inline-start:2px}
+h1{margin:0 0 4px;font-size:21px;font-weight:800}
+header p{margin:0;color:#b9d2cf;font-size:13.5px}
+.stats{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.stats span{background:rgba(255,255,255,.1);border-radius:999px;padding:2px 12px;font-size:13px}
+nav.tabs{display:flex;gap:6px;margin:16px 0;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--line)}
+nav.tabs button{flex:1;font:inherit;font-weight:600;border:0;background:none;color:var(--mut);padding:8px 4px;border-radius:12px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.wk{flex:0 0 auto;min-width:84px;font:inherit;text-align:center;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:16px;padding:8px 10px;cursor:pointer}
+.wk strong{display:block;font-size:17px}
+.wk small{color:var(--mut)}
+.wk[aria-pressed=true]{border-color:var(--teal);background:var(--teal2)}
+.wk.now::after{content:"الان";display:block;font-size:11px;color:var(--sun);font-weight:700}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .5s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card h3{margin:14px 0 4px;font-size:15px}
+.routine{border-inline-start:5px solid var(--sun)}
+.muted{color:var(--mut);font-size:13.5px}
+.day{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.day .tag{flex:0 0 58px;text-align:center;font-weight:700;color:var(--teal);background:var(--teal2);border-radius:12px;padding:2px 0;direction:ltr;font-size:14px}
+.day.done .txt{color:var(--mut);text-decoration:line-through}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
+input[type=checkbox]{appearance:none;width:24px;height:24px;flex:0 0 24px;margin:2px 0 0;border:2px solid var(--teal);border-radius:8px;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+input[type=checkbox]:checked{background:var(--teal)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.rt{font-size:13px;color:var(--mut);margin-top:2px;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.alt{background:var(--teal2);color:var(--ink)}
+.btn.danger{background:var(--warn2);color:var(--warn)}
+.big{width:100%;padding:18px;font-size:19px;border-radius:20px}
+.big.on{background:var(--warn);color:#fff}
+.timer{font-size:44px;font-weight:800;text-align:center;direction:ltr}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-top:1px solid var(--line);text-align:center}
+.alert{background:var(--warn2);border-radius:14px;padding:10px 14px;color:var(--warn);font-weight:500;margin-bottom:12px}
+ul{margin:6px 0;padding-inline-start:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){header{grid-template-columns:1fr;text-align:center;justify-items:center}.two{grid-template-columns:1fr}.stats{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ok{color:var(--teal);font-weight:700}.no{color:var(--warn);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px 0 28px}
+
+.hero{background:var(--teal2);border:2px solid var(--teal)}
+.hero h2{font-size:19px}
+.day.today{background:var(--teal2);border-radius:14px;outline:2px solid var(--teal)}
+.day.late .tag{background:var(--warn2);color:var(--warn)}
+.day .tag{flex-basis:76px}
+.tag small{display:block;direction:rtl;font-weight:400;font-size:11px;color:var(--mut);line-height:1.5}
+.dsel{display:flex;gap:8px;margin:10px 0 14px}.dsel select{flex:1}
+select,input[type=number]{font:inherit;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.exrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.exrow input{width:74px}
+#tbar{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.tb{max-width:760px;margin:0 auto;background:var(--ink);color:#eaf4f2;border-radius:22px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+@media(prefers-color-scheme:dark){.tb{background:var(--card);border:1px solid var(--teal)}}
+.tt{font-size:42px;font-weight:800;direction:ltr;text-align:center;line-height:1.3}
+.tn{font-size:14px;text-align:center;color:#b9d2cf}
+.tb .bar{background:rgba(255,255,255,.18);margin:8px 0 12px;height:8px}.tb .bar i{background:var(--sun)}
+.tbtn{display:flex;gap:8px}.tbtn .btn{flex:1}
+body.tact .wrap{padding-bottom:210px}
+@media(max-width:520px){nav.tabs button{font-size:13px}}
+
+.mot{margin-top:12px;font-weight:500;font-size:14px;color:var(--sun);line-height:1.8;white-space:pre-line}
+.fmg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fmb{display:flex;flex-direction:column;align-items:center;padding:14px;font-size:16px}.fmb b{font-size:28px;line-height:1.3}
+.btn:disabled{opacity:.45;cursor:default}
+.center{text-align:center}
+.day{flex-wrap:wrap}.rd{flex-basis:100%;font-size:13.5px}.rd summary{cursor:pointer;color:var(--teal);font-weight:600}.rd ul,.hero ul{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="fg" cx="60" cy="60" r="52"/></svg><b><span id="pct">۰</span><small>٪</small></b></div>
+  <div>
+    <h1>همراه زایمان</h1>
+    <p>برنامه روزبه‌روز پدر، از هفته ۳۴ تا لحظه تولد</p>
+    <div class="stats"><span id="st1"></span><span id="st2"></span></div><div class="mot" id="mot"></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="plan" aria-selected="true">برنامه</button>
+  <button role="tab" data-t="ex" aria-selected="false">تمرین‌ها</button>
+  <button role="tab" data-t="fm" aria-selected="false">حرکت جنین</button>
+  <button role="tab" data-t="log" aria-selected="false">انقباض</button>
+  <button role="tab" data-t="guide" aria-selected="false">راهنما</button>
+</nav>
+
+<main id="main"></main>
+<footer>این برنامه جایگزین نظر پزشک نیست. پیشرفت، انقباض‌ها و حرکات جنین فقط روی همین دستگاه ذخیره می‌شود؛ برای اطمینان گاهی پشتیبان بگیرید.<br><button class="btn alt" id="bk" style="padding:6px 14px;margin:8px 4px 0">دریافت پشتیبان</button><button class="btn alt" id="rs" style="padding:6px 14px;margin:8px 4px 0">بازیابی پشتیبان</button><button class="btn" id="inst" hidden style="padding:6px 14px;margin:8px 4px 0">نصب برنامه</button><input type="file" id="rsf" accept="application/json,.json" hidden><br><span>آیفون: در سافاری دکمه اشتراک‌گذاری ← «Add to Home Screen»؛ اندروید: منوی کروم ← «Install app»</span></footer>
+</div>
+
+<div id="tbar"></div>
+<script>
+const fa=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const R1="پیاده‌روی دونفره ۳۰ دقیقه + ماساژ پرینه ۳–۵ دقیقه (فقط با تمایل او)";
+const R2="روتین قبلی + Curb Walk ۱۰–۱۵ دقیقه + چمباتمه ۱۰ دقیقه + ماساژ ساکروم با روغن";
+const W=[
+{w:34,r:R1,d:["هر دو کتابچه را بخوانید و با پزشک درباره تمرین‌ها هماهنگ کنید","اولین ماساژ پرینه (۳–۵ دقیقه، اگر مایل بود)","پوشه مدارک: شناسنامه، کارت ملی، کارت بانکی، سونوگرافی‌ها، پرونده پزشکی","مسیر بیمارستان را برانید و زمان رسیدن را یادداشت کنید","گفتگو درباره ترس‌ها؛ جدول «بگویید / نگویید» را با هم بخوانید","فقط روتین؛ استراحت","بازبینی هفته؛ بپرسید چه چیزی کمک‌کننده بود"]},
+{w:35,r:R1,d:["چک‌لیست ماشین: شربت آب‌لیمو، کیسه آب گرم، بالشتک دونات‌شکل","تمرین تنفس شکمی (فاز اولیه): دم از بینی، بازدم از دهان","برگه ثبت انقباض با دو ستون «انقباض / استراحت»؛ با ثانیه‌شمار تمرین کنید","تمرین تنفس آوایی (فاز درد شدید): بازدم با «آخ» ملایم، بدون جیغ","مرور سناریوهای بیمارستان: طبیعی، بدون حضور پدر (پیامک)، سزارین","شال بلند، حوله و صندلی چوبی را آماده کنید","بازبینی هفته"]},
+{w:36,r:R2,d:["شروع Curb Walk و چمباتمه؛ آهسته، کف پا کاملاً روی زمین","شروع ماساژ ساکروم از بالای گردن تا کمر؛ امشب اولین کپسول گل مغربی و شروع نزدیکی (طبق راهنما)","آشنایی با تنفس زور زدن: دم عمیق، حبس نفس، هدایت زور با بازدم","مرور ایمنی با پزشک: گل مغربی، نزدیکی، دمنوش‌ها، آبزن و تحریک سینه","پوزیشن برعکس روی صندلی؛ پایین کمر را به سمت دنبالچه ماساژ دهید","لانج پیوسته ۵–۱۰ بار هر طرف","کیف بیمارستان و ماشین را کامل کنید؛ بازبینی هفته"]},
+{w:37,r:R2,d:["نقاط فشاری را فقط روی خودتان یاد بگیرید: GB21، K1، SP6، LI4، پن‌کیلر","قانون طلایی: ۱ دقیقه فشار محکم، ۲۰ دقیقه استراحت؛ با تایمر تمرین کنید","چمباتمه با حوله یا صندلی؛ حوله زیر بغل او","دنگلینگ با شال: او به جلو خم می‌شود، شال دور سرشانه‌اش آویزان است؛ از امروز تحریک سینه (اختیاری) با تأیید پزشک","مانور ریبوزو با شال: کشش ملایم زیر شکم از راست به چپ","از امروز با رضایت او و تأیید پزشک: نقاط فشاری هر ۲۰ دقیقه یک نقطه، ۱ دقیقه فشار (تایمر تمرین‌ها)","هم‌نفسی با او هنگام فشار نقاط؛ جملات تحسین‌آمیز"]},
+{w:38,r:R2+" + نقاط فشاری",d:["مرور کیف و مدارک؛ جای آن‌ها را همه بدانند","تمرین کامل «موج انقباض»: شروع = تغییر پوزیشن، اوج = حمایت سنگین، پایان = استراحت؛ شروع دمنوش‌ها و آبزن","مرور جدول پوزیشن‌ها: صندلی برعکس، چمباتمه با حوله، لانج، دنگلینگ","فشار متقابل باسن: دو طرف باسن را بگیرید و به هم فشار دهید؛ از امروز فشار نقاط هر ۵ دقیقه و تحریک سینه هر ۱ ساعت","مرور علائم خطر و نشانه‌های طبیعی (تب «راهنما»)","گفتگوی عاطفی: تصویرسازی مثبت از خانواده سه‌نفره","بازبینی هفته؛ پوزیشن موردعلاقه او را پیدا کنید"]},
+{w:39,r:R2+" + نقاط فشاری",d:["پوزیشن گربه (چهار دست و پا) با فشار دو طرف استخوان لگن","شبیه‌سازی «خلبان آرامش»: آرام برانید و با صحبت عاشقانه دلگرمی بدهید","مرور اقدامات طلایی خانه: چای پونه، تشویق به حرکت، تصویرسازی","تمرین ارتباط بیمارستانی با پیامک؛ هرگز نپرسید «کی تمام می‌شود؟»","تمرین کامل سه موج انقباض با تنفس، پوزیشن و جملات حمایتی","فقط روتین؛ استراحت و نزدیکی عاطفی","بازبینی؛ همه چیز کنار در"]},
+{w:40,r:"روتین ملایم + نقاط فشاری + تصویرسازی مثبت",d:["آماده‌باش: کیف و مدارک کنار در، باک ماشین پر","روتین ملایم؛ به او فشار نیاورید، نوزاد خودش زمان را انتخاب می‌کند","روتین ملایم و ماساژ آرام‌بخش","روتین ملایم؛ جملات آرامش‌بخش","روتین ملایم؛ با هم قدم بزنید","روتین ملایم؛ استراحت","اگر هنوز زایمان نشده، با پزشک تماس بگیرید و برنامه ادامه را بپرسید"]}
+];
+const BAG=["مدارک پزشکی و هویتی (شناسنامه، کارت ملی، سونوگرافی‌ها)","شربت آب‌لیمو برای انرژی","کیسه آب گرم","بالشتک دونات‌شکل برای صندلی ماشین","شال و حوله","برگه و خودکار برای ثبت انقباضات"];
+const KEY="birthplan.v1";
+let S={done:{},week:34,tab:"plan",start:null,edit:false,fm:[],cur:null,ct:[],cc:null};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S={...S,...x}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:S.done,week:S.week,start:S.start,fm:S.fm,cur:S.cur,ct:log,cc:cur}))}catch(e){}};
+
+const MN=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const P=n=>String(n).padStart(2,'0');
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const jparts=d=>{const o={};new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(p=>o[p.type]=+p.value);return o};
+const jf=(d,opt)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',opt).format(d);
+function j2g(jy,jm,jd){jy+=1595;let days=-355668+365*jy+~~(jy/33)*8+~~((jy%33+3)/4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);
+ let gy=400*~~(days/146097);days%=146097;
+ if(days>36524){gy+=100*~~(--days/36524);days%=36524;if(days>=365)days++}
+ gy+=4*~~(days/1461);days%=1461;
+ if(days>365){gy+=~~((days-1)/365);days=(days-1)%365}
+ let gd=days+1;const sal=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm;
+ for(gm=0;gm<13&&gd>sal[gm];gm++)gd-=sal[gm];return [gy,gm,gd]}
+const dayDate=(w,i)=>addD(parse(S.start),(w-34)*7+i);
+const idxToday=()=>Math.round((today()-parse(S.start))/864e5);
+const pos=()=>{if(!S.start)return null;const i=idxToday();return i>=0&&i<49?{w:34+Math.floor(i/7),i:i%7}:null};
+const RT=(w,i)=>{const at=(a,b)=>w*10+i>=a*10+b,d=(w-34)*7+i,a=[];
+ a.push("ورزش ۹۰ دقیقه، پیاده‌روی ۹۰ تا ۱۸۰ دقیقه و پله‌نوردی ۳۰ دقیقه (تدریجی و با تأیید پزشک)");
+ if(at(34,1))a.push("ماساژ پرینه ۳ تا ۵ دقیقه");
+ if(w>=36)a.push("Curb Walk ۱۰–۱۵ دقیقه، چمباتمه ۱۰ دقیقه و ماساژ ساکروم");
+ if(i<6)a.push(i%2===0?"اصلاحی: گربه‌زدن، هر ۲ ساعت ۵ دقیقه":"اصلاحی: ۵ ست ۵ دقیقه‌ای مانور ریبوزو در طول روز");
+ if(at(36,1)){a.push("گل مغربی ۱۰۰۰ واژینال، شب‌ها یک عدد");a.push("نزدیکی هر شب یا شب‌درمیان، ملایم و کم‌عمق؛ بعد ۵ دقیقه دراز بکشید");if(d%2===0)a.push("دمنوش به‌دونه (یک‌روز‌درمیان)")}
+ if(at(37,3)&&!at(38,3))a.push("تحریک سینه: هر ۳ ساعت ۵ دقیقه (فقط با تأیید پزشک)");
+ if(at(38,3))a.push("تحریک سینه: هر ۱ ساعت ۵ دقیقه (فقط با تأیید پزشک)");
+ if(at(37,5)&&!at(38,3))a.push("نقاط فشاری: هر ۲۰ دقیقه یک نقطه، ۱ دقیقه فشار");
+ if(at(38,3))a.push("نقاط فشاری: هر ۵ دقیقه یک نقطه، ۱ دقیقه فشار");
+ if(at(38,1)){a.push("دمنوش گل‌گاوزبان خیلی رقیق، یک لیوان");if(d%2===1)a.push("دمنوش تخم شوید، کتان و بابونه (رقیق)");if(i%2===1&&i<6)a.push("آبزن ۱۰ دقیقه")}
+ return a};
+const li=a=>a.map(t=>`<li>${t}</li>`).join('');
+const keys=w=>[...Array(7)].flatMap((_,i)=>[`${w}.${i}.t`,`${w}.${i}.r`]);
+const cnt=ks=>ks.filter(k=>S.done[k]).length;
+const allK=W.flatMap(x=>keys(x.w));
+const lbl=(w,i)=>`${fa(w)}+${fa(i)}`;
+const MOT=["شروع هر مسیر با یک قدم کوچک است؛ امروز اولین قدم را بردارید.","قدم اول برداشته شد؛ همراهی شما از همین حالا آرامش می‌آورد.","ریتم گرفته‌اید! هر روز تمرین، تکیه‌گاهی محکم‌تر برای همسرتان می‌سازد.","پایداری شما دیده می‌شود؛ ذهن و بدن همسرتان آرام‌تر می‌شود.","از نیمه راه گذشته‌اید؛ شما دیگر ناظر نیستید، همراه واقعی‌اید.","آمادگی‌تان پیداست؛ آرامش شما قوی‌ترین مسکن اوست.","عالی پیش می‌روید! شما تکیه‌گاه این خانواده‌اید و همسرتان این را حس می‌کند.","تقریباً رسیده‌اید؛ شما آماده‌ترین پدر برای لحظه تولد هستید.","مأموریت آمادگی کامل شد؛ شما لنگرگاه این خانواده‌اید. حالا نوبت لحظه شکوفایی است."];
+const DAYM=["امروز هنوز شروع نشده؛ یک کار کوچک کافی است.","نیمی از کار امروز انجام شد؛ یک قدم دیگر مانده.","امروز را کامل کردید؛ همسرتان هم امروز حضور گرم شما را حس کرد."];
+function head(){
+  const d=cnt(allK),p=Math.round(d/allK.length*100);
+  document.getElementById('pct').textContent=fa(p);
+  document.getElementById('fg').style.strokeDashoffset=326.7*(1-p/100);
+  document.getElementById('st1').textContent=`${fa(d)} از ${fa(allK.length)} کار انجام شد`;
+  const ix=S.start?idxToday():null;
+  document.getElementById('st2').textContent=ix==null?"تاریخ شروع را وارد کنید":ix<0?`${fa(-ix)} روز تا شروع`:ix>=49?"برنامه تمام شد":`امروز: ${lbl(34+Math.floor(ix/7),ix%7)}`;
+  const mi=p===0?0:p<=10?1:p<=25?2:p<=40?3:p<=55?4:p<=70?5:p<=85?6:p<100?7:8,cq=S.start?pos():null;
+  let dl='';if(cq)dl=DAYM[(S.done[`${cq.w}.${cq.i}.t`]?1:0)+(S.done[`${cq.w}.${cq.i}.r`]?1:0)];
+  document.getElementById('mot').textContent=MOT[mi]+(dl?'\n'+dl:'');
+}
+function setupView(){
+  const jp=jparts(S.start?parse(S.start):today());
+  const o=(a,sel,t)=>`<option value="${a}" ${a===sel?'selected':''}>${t}</option>`;
+  return `<div class="card"><h2>تاریخ شروع برنامه</h2><p class="muted">تاریخ شمسی اولین روز هفته ۳۴ بارداری (۳۴+۰) را وارد کنید. برنامه بر اساس امروز چیده می‌شود: امروز مشخص می‌شود و کارهای عقب‌مانده هشدار می‌گیرند.</p>
+  <div class="dsel"><select id="jd" aria-label="روز">${[...Array(31)].map((_,i)=>o(i+1,jp.day,fa(i+1))).join('')}</select><select id="jm" aria-label="ماه">${MN.map((n,i)=>o(i+1,jp.month,n)).join('')}</select><select id="jy" aria-label="سال">${[jp.year-1,jp.year,jp.year+1].map(y=>o(y,jp.year,fa(y))).join('')}</select></div>
+  <button class="btn" id="setstart">ذخیره و چیدن برنامه</button> ${S.start?'<button class="btn alt" id="cancel">انصراف</button>':''}</div>`;
+}
+function planView(){
+  if(!S.start||S.edit)return setupView();
+  const idx=idxToday(),cp=pos(),x=W.find(v=>v.w===S.week);
+  const late=[];W.forEach(v=>v.d.forEach((_,i)=>{if((v.w-34)*7+i<idx&&!S.done[`${v.w}.${i}.t`])late.push(v.w)}));
+  let top;
+  if(idx<0)top=`<div class="card hero"><h2>برنامه هنوز شروع نشده</h2><p>تا ۳۴+۰ (${jf(parse(S.start),{day:'numeric',month:'long',year:'numeric'})}) ${fa(-idx)} روز مانده است.</p></div>`;
+  else if(!cp)top=`<div class="card hero"><h2>۴۰+۶ گذشت</h2><p>اگر هنوز زایمان نکرده‌اید با پزشک تماس بگیرید و برنامه ادامه را بپرسید.</p></div>`;
+  else{const v=W.find(q=>q.w===cp.w),kt=`${cp.w}.${cp.i}.t`,kr=`${cp.w}.${cp.i}.r`;
+    top=`<div class="card hero"><div class="muted">امروز · ${jf(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><h2>${lbl(cp.w,cp.i)} — هفته ${fa(cp.w)}، روز ${fa(cp.i+1)}</h2>
+    <label class="chk"><input type="checkbox" data-k="${kt}" ${S.done[kt]?'checked':''}><span>${v.d[cp.i]}</span></label>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" data-k="${kr}" ${S.done[kr]?'checked':''}><span class="muted">روتین ثابت امروز را انجام دادم:</span></label><ul>${li(RT(cp.w,cp.i))}</ul></div>`}
+  if(late.length)top+=`<div class="alert">${fa(late.length)} کار عقب‌مانده دارید. <button class="btn alt" data-w="${late[0]}" style="padding:2px 12px">رفتن به اولین مورد</button></div>`;
+  const chips=W.map(v=>{const p=Math.round(cnt(keys(v.w))/14*100);
+    return `<button class="wk${cp&&cp.w===v.w?' now':''}" aria-pressed="${v.w===S.week}" data-w="${v.w}"><strong>هفته ${fa(v.w)}</strong><small>${jf(dayDate(v.w,0),{day:'numeric',month:'short'})}</small><div class="bar"><i style="width:${p}%"></i></div><small>${fa(p)}٪</small></button>`}).join('');
+  const days=x.d.map((t,i)=>{const kt=`${x.w}.${i}.t`,kr=`${x.w}.${i}.r`,di=(x.w-34)*7+i,isL=di<idx&&!S.done[kt];
+    return `<div class="day ${S.done[kt]?'done':''} ${di===idx?'today':''} ${isL?'late':''}"><span class="tag">${lbl(x.w,i)}<small>${jf(dayDate(x.w,i),{weekday:'short',day:'numeric',month:'short'})}</small></span><label class="chk"><input type="checkbox" data-k="${kt}" ${S.done[kt]?'checked':''}><span><span class="txt">${t}</span><span class="rt"><input type="checkbox" data-k="${kr}" ${S.done[kr]?'checked':''} style="width:18px;height:18px;flex-basis:18px;border-radius:6px" aria-label="روتین روزانه"> روتین ثابت انجام شد</span></span></label><details class="rd"><summary>جزئیات روتین امروز (${fa(RT(x.w,i).length)} مورد)</summary><ul>${li(RT(x.w,i))}</ul></details></div>`}).join('');
+  return `${top}<div class="weeks">${chips}</div>
+  <div class="card routine"><h2>روتین ثابت هفته ${fa(x.w)}</h2><ul>${li([...new Set([0,1,2,3,4,5,6].flatMap(i=>RT(x.w,i)))])}</ul>
+  <div class="muted" style="margin-top:6px">${x.w===37?"نقاط فشاری از ۳۷+۵ روی همسرتان استفاده می‌شود. ":""}تاریخ تقریبی ۴۰+۰: ${jf(dayDate(40,0),{day:'numeric',month:'long',year:'numeric'})}؛ زایمان طبیعی تا دو هفته جابه‌جا می‌شود.</div></div>
+  <div class="card"><h2>کارهای هر روز</h2><div class="muted">«۳۶+۲» یعنی هفته ۳۶، روز دوم</div>${days}</div>
+  <p style="text-align:center"><button class="btn alt" id="chg">تغییر تاریخ شروع</button> <button class="btn danger" id="reset">پاک کردن پیشرفت</button></p>`;
+}
+let log=S.ct||[],cur=S.cc||null,tick=null;
+const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+if(cur)tick=setInterval(()=>{const el=document.getElementById('tm');if(el)el.textContent=mmss((Date.now()-cur)/1000)},500);
+function logView(){
+  const rows=log.slice().reverse().map((r,i,a)=>`<tr><td>${fa(log.length-i)}</td><td>${mmss(r.dur)}</td><td>${r.gap==null?'—':mmss(r.gap)}</td></tr>`).join('');
+  const rec=log.slice(-5),ok=rec.length>=3;
+  const avg=f=>rec.filter(r=>r[f]!=null).reduce((a,r)=>a+r[f],0)/Math.max(1,rec.filter(r=>r[f]!=null).length);
+  return `<div class="card"><h2>ثبت انقباضات</h2><p class="muted">با شروع هر درد، دکمه را بزنید و با پایان آن دوباره بزنید. فاصله بین انقباضات خودکار حساب می‌شود.</p>
+  <div class="timer" id="tm">۰۰:۰۰</div><button class="btn big ${cur?'on':''}" id="tg">${cur?'پایان انقباض':'شروع انقباض'}</button>
+  ${ok?`<p class="muted" style="text-align:center">میانگین ۵ انقباض اخیر: مدت ${mmss(avg('dur'))} · فاصله ${mmss(avg('gap'))}</p>`:''}</div>
+  <div class="card"><table><tr><th>#</th><th>مدت انقباض</th><th>فاصله تا قبلی</th></tr>${rows||'<tr><td colspan="3" class="muted">هنوز ثبتی نیست</td></tr>'}</table>
+  ${log.length?'<p style="text-align:center"><button class="btn alt" id="clr">پاک کردن جدول</button></p>':''}</div>`;
+}
+function guideView(){
+  const bag=BAG.map((t,i)=>`<label class="chk" style="margin:6px 0"><input type="checkbox" data-k="bag.${i}" ${S.done['bag.'+i]?'checked':''}><span>${t}</span></label>`).join('');
+  return `<div class="alert">علائم خطر: خونریزی یا لکه‌بینی ادامه‌دار، آب‌ریزش یا پارگی کیسه آب، کاهش یا توقف حرکات جنین ← خونسردی خود را حفظ کنید و فوراً به بیمارستان بروید.</div>
+  <div class="card"><h2>کی به بیمارستان برویم؟</h2><p><span class="ok">نشانه‌های طبیعی:</span> شروع دردهای لگن و کمر، انقباضات نامنظم ← صبر کنید و در خانه بمانید؛ بی‌جهت و با عجله مراجعه نکنید و اجازه دهید انقباضات ریتم‌دار شوند.</p>
+  <h3>اقدامات طلایی در خانه</h3><ul><li>تصویرسازی مثبت بین انقباضات با جملات عاشقانه</li><li>تشویق مهربان او به حرکت و تغییر پوزیشن</li><li>دم‌کردن چای پونه یا نعناع برای او</li></ul></div>
+  <div class="card"><h2>چک‌لیست کیف و ماشین</h2>${bag}</div>
+  <div class="alert">بررسی برنامه تکمیلی: این موارد از یک متن غیرپزشکی آمده و در دو کتابچه نیست. شواهد علمی بیشتر آن‌ها ضعیف یا ناکافی است؛ پیش از شروع با پزشک هماهنگ کنید و با انقباض منظم، خونریزی، آب‌ریزش، کاهش حرکت جنین، سرگیجه یا درد شدید همه را متوقف کنید.</div>
+  <div class="card"><h2>نکات مهم تطبیق با کتابچه‌ها</h2><ul><li>حجم روزانه ورزش (۹۰ دقیقه)، پیاده‌روی (۹۰–۱۸۰ دقیقه) و پله‌نوردی (۳۰ دقیقه) زیاد است؛ کتابچه فقط ۳۰ دقیقه پیاده‌روی و ۱۰ دقیقه چمباتمه را پایه گذاشته. تدریجی شروع کنید و موقع پله‌نوردی نرده را بگیرید.</li><li>متن، نقاط فشاری را از ۳۷+۳ گفته، اما کتابچه SP6 و GB21 را از ۳۷+۵ می‌داند؛ برنامه از ۳۷+۵ شروع می‌کند. هر نقطه ۱ دقیقه فشار و ۲۰ دقیقه استراحت دارد.</li><li>تحریک سینه: کاکرین نشان داده در بارداری کم‌خطر می‌تواند شروع زایمان را جلو بیندازد، اما ایمنی آن در بارداری پرخطر ثابت نشده و تحریک هم‌زمان دو سینه با انقباض بیش‌ازحد رحم همراه بوده؛ هر بار فقط یک سینه.</li><li>گل مغربی: مرورها نتیجه ناهمسو دارند و اثر آن ثابت نشده؛ یک مطالعه مصرف خوراکی را با پارگی طولانی کیسه آب مرتبط دانسته.</li></ul></div>
+  <div class="card"><h2>مکمل و دمنوش‌ها</h2><table><tr><th>مورد</th><th>شروع</th><th>روش و احتیاط</th></tr>
+  <tr><td>گل مغربی</td><td>۳۶+۱</td><td>شب‌ها یک کپسول ۱۰۰۰ واژینال. ممنوع: داروهای رقیق‌کننده خون (هپارین، آسپرین، انوکساپارین)، کم‌خونی شدید، تالاسمی، سابقه تشنج.</td></tr>
+  <tr><td>به‌دونه</td><td>۳۶+۱</td><td>یک‌روز‌درمیان؛ ۱ قاشق غذاخوری در لیوان آب جوش، نعلبکی روی لیوان، بعد نیم ساعت که لزج شد بنوشید.</td></tr>
+  <tr><td>گل‌گاوزبان</td><td>۳۸+۱</td><td>روزی یک لیوان خیلی رقیق (مثل چای کم‌رنگ)؛ غلیظ نکنید. در فشار خون بالا ممنوع.</td></tr>
+  <tr><td>تخم شوید، کتان، بابونه</td><td>۳۸+۱</td><td>یک‌روز‌درمیان؛ از هر کدام ۱ قاشق چای‌خوری مخلوط کنید و از مخلوط ۱ قاشق چای‌خوری دم کنید؛ رقیق بنوشید.</td></tr></table></div>
+  <div class="card"><h2>ترکیب آبزن (از ۳۸+۱)</h2><p>بذر کلم، تخم شنبلیله، پنیرک و ختمی، تخم کتان و تخم شوید؛ از هر کدام ۱ قاشق غذاخوری مخلوط کنید. ۳ قاشق غذاخوری از مخلوط را مثل چای در قوری دم کنید، صاف کنید و در تشت با آب ولرم بریزید؛ بنشینید تا آب به ناف برسد. ۳ بار در هفته، هر بار ۱۰ دقیقه.</p><p class="muted">آب ولرم باشد و آهسته بلند شوید. با آب‌ریزش، خونریزی یا عفونت واژینال انجام ندهید.</p></div>
+  <div class="card"><h2>جدول زمان‌بندی</h2><table><tr><th>از</th><th>مورد</th></tr><tr><td>۳۴+۱</td><td>ماساژ پرینه روزی ۳–۵ دقیقه</td></tr><tr><td>۳۶+۱</td><td>گل مغربی، به‌دونه، نزدیکی (هر شب یا شب‌درمیان؛ ملایم و کم‌عمق؛ تخلیه داخل و ۵ دقیقه دراز بکشید). ممنوع: سرراهی بودن جفت، خونریزی، آب‌ریزش، خطر زایمان زودرس یا منع پزشک.</td></tr><tr><td>۳۷+۳</td><td>تحریک سینه هر ۳ ساعت ۵ دقیقه</td></tr><tr><td>۳۷+۵</td><td>نقاط فشاری هر ۲۰ دقیقه یک نقطه</td></tr><tr><td>۳۸+۱</td><td>گل‌گاوزبان، دمنوش دانه‌ها، آبزن</td></tr><tr><td>۳۸+۳</td><td>تحریک سینه هر ۱ ساعت؛ نقاط فشاری هر ۵ دقیقه یک نقطه</td></tr></table></div>
+  <div class="card"><h2>تنفس در هر فاز</h2><ul><li><b>اولیه:</b> تنفس شکمی، دم از بینی و بازدم از دهان</li><li><b>درد شدید:</b> بازدم با آوای ملایم «آخ»؛ جیغ نزنید</li><li><b>زور زدن:</b> دم عمیق، حبس نفس در انقباض، هدایت زور با بازدم</li></ul></div>
+  <div class="card"><h2>پوزیشن‌ها و اقدام شما</h2><table><tr><th>پوزیشن</th><th>کاربرد</th><th>اقدام شما</th></tr>
+  <tr><td>صندلی برعکس</td><td>درد پایین کمر</td><td>ماساژ رو به پایین</td></tr>
+  <tr><td>چمباتمه با حوله</td><td>عبور از اوج درد</td><td>حوله زیر بغل و تنفس هماهنگ</td></tr>
+  <tr><td>لانج</td><td>حرکت جنین در لگن</td><td>گرفتن دست‌ها</td></tr>
+  <tr><td>دنگلینگ</td><td>فشار روی مهره‌ها</td><td>گرفتن وزن با شال</td></tr></table></div>
+  <div class="card"><h2>جمله‌ها</h2><div class="two"><div><span class="ok">بگویید</span><ul><li>نگران نباش، نوزاد ما بهترین زمان را انتخاب می‌کند</li><li>می‌دونم چقدر سخته، من کنارت هستم</li><li>عالی داری پیش میری، بهت افتخار می‌کنم</li></ul></div><div><span class="no">نگویید</span><ul><li>چرا دردها شروع نمی‌شود؟</li><li>لوس نشو، چیزی نیست</li><li>چند سانت باز شد؟ (تکرار سؤال)</li></ul></div></div></div>
+  <div class="card"><h2>بعد از زایمان</h2><ul><li>همسرتان را در آغوش بگیرید و از زحمت‌هایش تشکر کنید</li><li>یک هدیه کوچک و بارزش یادبود تهیه کنید</li><li>درباره لحظات زایمان و حس‌وحال خود با هم حرف بزنید؛ این گفتگو از افسردگی پس از زایمان پیشگیری می‌کند</li><li>ابراز عشق و تأیید کلامی را ادامه دهید</li></ul></div>`;
+}
+const EX=[
+{id:'walk',n:'پیاده‌روی دونفره',m:90,x:180,l:'از ۳۴+۰',h:'هدف روزانه ۹۰ تا ۱۸۰ دقیقه در چند نوبت، در سربالایی ملایم؛ تدریجی بالا بروید.'},
+{id:'fit',n:'ورزش روزانه',m:90,l:'از ۳۴+۰',h:'هدف روزانه ۹۰ دقیقه، در چند نوبت و در حد توان.'},
+{id:'stairs',n:'پله‌نوردی',m:30,l:'از ۳۴+۰',h:'نرده را بگیرید و آهسته بروید؛ با سرگیجه یا انقباض منظم متوقف شوید.'},
+{id:'peri',n:'ماساژ پرینه',m:5,l:'از ۳۴+۱',h:'۳ تا ۵ دقیقه؛ فقط اگر او مایل است.'},
+{id:'cat',n:'حرکت گربه',m:5,l:'۳ روز در هفته، هر ۲ ساعت ۵ دقیقه',loop:1,ph:[['گربه: بازدم و قوس کمر به بالا',5],['گاو: دم و گود کردن کمر',5]],h:'چهار دست و پا؛ می‌توانید راه بروید، لگن را بچرخانید یا به راست و چپ حرکت دهید.'},
+{id:'rebozo',n:'مانور ریبوزو با شال',m:5,l:'۳ روز دیگر هفته، ۵ ست ۵ دقیقه‌ای',h:'شال زیر شکم و کشش ملایم از راست به چپ؛ هر ست ۵ دقیقه.'},
+{id:'breath',n:'تمرین تنفس هماهنگ',m:5,l:'از ۳۴+۰',loop:1,ph:[['دم از بینی',4],['بازدم از دهان',6]],h:'با او هم‌نفس شوید؛ نفس شکمی، دم ۴ ثانیه و بازدم ۶ ثانیه.'},
+{id:'curb',n:'پیاده‌روی روی جدول (Curb Walk)',m:10,l:'از ۳۶+۰',h:'یک پا روی سطح بالاتر، پای دیگر روی زمین؛ دستش را محکم بگیرید. ۱۰ تا ۱۵ دقیقه.'},
+{id:'squat',n:'چمباتمه (اسکات) قدم',m:10,l:'از ۳۶+۰',h:'رودررو با دست‌های قفل‌شده؛ کف پای او کاملاً روی زمین و سرعت نشستن و برخاستن را شما کنترل کنید.'},
+{id:'sacral',n:'ماساژ ساکروم و کمر',m:5,l:'از ۳۶+۰',h:'با روغن (بادام شیرین، شمعدانی، رز، اسطوخودوس)، از بالای گردن تا کمر.'},
+{id:'brst',n:'تحریک سینه',m:5,l:'از ۳۷+۳ هر ۳ ساعت؛ از ۳۸+۳ هر ۱ ساعت',h:'با روغن زیتون، هاله و نوک سینه را ماساژ دهید؛ هر بار فقط یک سینه. فقط با تأیید پزشک و در بارداری کم‌خطر؛ با انقباض قوی یا پشت‌سرهم یا کاهش حرکت جنین متوقف شوید.'},
+{id:'acu20',n:'نقاط فشاری: هر ۲۰ دقیقه یک نقطه',m:60,x:240,l:'از ۳۷+۵',loop:1,ph:[['۱ دقیقه فشار روی نقطه',60],['استراحت تا نقطه بعدی',1140]],h:'مرتب و منظم انجام شود. با رضایت او و تأیید پزشک.'},
+{id:'acu5',n:'نقاط فشاری: هر ۵ دقیقه یک نقطه',m:30,x:240,l:'از ۳۸+۳',loop:1,ph:[['۱ دقیقه فشار روی نقطه',60],['استراحت تا نقطه بعدی',240]],h:'بین ۴ نقطه بچرخید تا هر نقطه ۲۰ دقیقه استراحت کند.'},
+{id:'sitz',n:'آبزن',m:10,l:'از ۳۸+۱، ۳ بار در هفته',h:'آب ولرم تا ناف؛ ترکیب و روش آماده‌سازی در تب «راهنما».'}
+];
+function exView(){
+  return `<div class="alert">پیش از شروع با پزشک هماهنگ کنید. با درد شدید، خونریزی، آب‌ریزش یا کاهش حرکات جنین، تمرین را متوقف کنید و فوراً به بیمارستان بروید.</div>`+EX.map(e=>`<div class="card"><h2>${e.n}</h2><div class="muted">${e.l} · ${e.h}</div><div class="exrow">${e.ph&&!e.loop?`<span class="muted">مدت ثابت: ${fa(e.m)} دقیقه</span>`:`<label class="muted">مدت (دقیقه) <input type="number" id="m-${e.id}" min="1" max="${e.x||90}" value="${e.m}"></label>`}<button class="btn" data-ex="${e.id}">شروع</button></div></div>`).join('');
+}
+let T=null,tt=null,ac=null,wl=null;
+function beep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.2;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(x){}try{navigator.vibrate&&navigator.vibrate(d*1000)}catch(x){}}
+function bar(){document.body.classList.toggle('tact',!!T);const b=document.getElementById('tbar');
+  if(!T){b.innerHTML='';return}
+  b.innerHTML=`<div class="tb"><div class="tn" id="tn"></div><div class="tt" id="tt"></div><div class="bar"><i id="tp"></i></div><div class="tbtn">${T.done?`${pos()?'<button class="btn" id="tlog">ثبت روتین امروز</button>':''}<button class="btn alt" id="tst">بستن</button>`:`<button class="btn" id="tpz">${T.run?'توقف':'ادامه'}</button><button class="btn alt" id="tst">پایان</button>`}</div></div>`;
+  step();
+}
+function step(){if(!T)return;const n=performance.now();if(T.run)T.el+=(n-T.last)/1000;T.last=n;
+  if(T.run&&T.el>=T.tot){T.el=T.tot;T.run=false;T.done=true;clearInterval(tt);beep(520,.8);bar();return}
+  let nm=T.e.n,big=T.tot-T.el;
+  if(T.e.ph&&!T.done){const L=T.e.ph.reduce((a,p)=>a+p[1],0),pp=T.el%L;let c=0,k=0;for(;k<T.e.ph.length-1;k++){c+=T.e.ph[k][1];if(pp<c)break}
+    if(pp>=c&&k===T.e.ph.length-1)c+=T.e.ph[k][1];
+    if(k!==T.k){if(T.k!=null)beep(880,.15);T.k=k}
+    nm=`${T.e.ph[k][0]} · مانده ${mmss(Math.ceil(T.tot-T.el))}`;big=c-pp}
+  document.getElementById('tn').textContent=nm;
+  document.getElementById('tt').textContent=T.done?'تمام شد 🎉':mmss(Math.ceil(big));
+  document.getElementById('tp').style.width=Math.min(100,T.el/T.tot*100)+'%';
+}
+function startEx(id){const e=EX.find(x=>x.id===id),inp=document.getElementById('m-'+id);
+  const tot=e.ph&&!e.loop?e.ph.reduce((a,p)=>a+p[1],0):Math.max(1,Math.min(e.x||90,+(inp&&inp.value)||e.m))*60;
+  clearInterval(tt);beep(660,.2);T={e,tot,el:0,last:performance.now(),run:true,done:false,k:null};tt=setInterval(step,250);bar();
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{wl=l}).catch(()=>{})}catch(x){}}
+function stopEx(){clearInterval(tt);T=null;try{wl&&wl.release()}catch(x){}wl=null;bar()}
+const FT=['لگد','غلتیدن','ضربه','حرکت دیگر'],FG=10,FW=7200;
+let fmT=null;
+function fmView(){
+  const c=S.cur,ev=c?c.ev:[],n=ev.length,by=i=>ev.filter(e=>e[1]===i).length,td=new Date().toDateString();
+  const tn=S.fm.filter(r=>new Date(r.s).toDateString()===td).reduce((a,r)=>a+r.n,0)+n;
+  const hist=S.fm.slice(-10).reverse().map(r=>`<tr><td>${jf(new Date(r.s),{day:'numeric',month:'short'})}<br><small class="muted">${jf(new Date(r.s),{hour:'2-digit',minute:'2-digit'})}</small></td><td>${fa(r.n)}</td><td>${mmss(r.d)}</td><td class="muted">${FT.map((t,i)=>r.by[i]?`${t} ${fa(r.by[i])}`:'').filter(Boolean).join('، ')}</td></tr>`).join('');
+  return `<div class="alert">کاهش یا توقف حرکات جنین از علائم خطر است ← خونسردی خود را حفظ کنید و فوراً به بیمارستان بروید.</div>
+  <div class="card"><h2>ثبت حرکات جنین</h2><p class="muted">با هر حرکتی که همسرتان حس کرد، دکمه نوع آن را بزنید. اولین ضربه، شمارش را شروع می‌کند. کتابچه‌ها فقط کاهش یا توقف حرکات را علامت خطر می‌دانند؛ هدف ${fa(FG)} حرکت در ۲ ساعت یک راهنمای عمومی است و مقدار دقیق را با پزشک هماهنگ کنید.</p>
+  <div class="timer" id="fmn">${fa(n)}</div><div class="muted center" id="fms"></div><div class="center" id="fmm" style="font-weight:700;margin-top:6px"></div>
+  <div class="fmg">${FT.map((t,i)=>`<button class="btn alt fmb" data-fm="${i}"><b>${fa(by(i))}</b>${t}</button>`).join('')}</div>
+  <div class="two"><button class="btn alt" id="fmundo" ${n?'':'disabled'}>برگرداندن آخرین مورد</button><button class="btn" id="fmend" ${c?'':'disabled'}>پایان و ذخیره</button></div>
+  <p class="muted center">مجموع امروز: ${fa(tn)} حرکت</p></div>
+  <div class="card"><h2>سابقه</h2><table><tr><th>زمان</th><th>تعداد</th><th>مدت</th><th>نوع</th></tr>${hist||'<tr><td colspan="4" class="muted">هنوز ثبتی نیست</td></tr>'}</table></div>`;
+}
+function fmTick(){const a=document.getElementById('fms');if(!a)return;const c=S.cur,m=document.getElementById('fmm');
+  if(!c){a.textContent='شمارش شروع نشده است';m.textContent='';return}
+  const el=(Date.now()-c.s)/1000,n=c.ev.length;a.textContent=`زمان گذشته ${mmss(el)} از ۲ ساعت`;
+  if(n>=FG){const t=c.ev[FG-1][0];m.className='center ok';m.textContent=`به هدف رسیدید: ${fa(FG)} حرکت در ${fa(Math.max(1,Math.round((t-c.s)/60000)))} دقیقه`}
+  else if(el>=FW){m.className='center no';m.textContent=`کمتر از ${fa(FG)} حرکت در ۲ ساعت ثبت شد؛ همین حالا با پزشک یا بیمارستان تماس بگیرید.`}
+  else m.textContent=''}
+function render(){
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
+  document.getElementById('main').innerHTML=S.tab==='plan'?planView():S.tab==='ex'?exView():S.tab==='fm'?fmView():S.tab==='log'?logView():guideView();
+  head();
+  clearInterval(fmT);if(S.tab==='fm'){fmT=setInterval(fmTick,1000);fmTick()}
+}
+document.addEventListener('click',e=>{
+  const id=e.target.id,fb=e.target.closest('[data-fm]');
+  if(fb){if(!S.cur)S.cur={s:Date.now(),ev:[]};S.cur.ev.push([Date.now(),+fb.dataset.fm]);save();render();return}
+  if(id==='fmundo'){S.cur.ev.pop();save();render();return}
+  if(id==='fmend'){const c=S.cur;if(c.ev.length){S.fm.push({s:c.s,n:c.ev.length,d:(Date.now()-c.s)/1000,by:FT.map((_,i)=>c.ev.filter(x=>x[1]===i).length)});S.fm=S.fm.slice(-100)}S.cur=null;save();render();return}
+  if(e.target.dataset.ex){startEx(e.target.dataset.ex);return}
+  if(id==='tpz'){T.run=!T.run;T.last=performance.now();bar();return}
+  if(id==='tst'){stopEx();return}
+  if(id==='tlog'){const p=pos();if(p){S.done[`${p.w}.${p.i}.r`]=true;save()}stopEx();render();return}
+  if(id==='chg'){S.edit=true;render();return}
+  if(id==='cancel'){S.edit=false;render();return}
+  if(id==='setstart'){const jy=+document.getElementById('jy').value,jm=+document.getElementById('jm').value;
+    const jd=Math.min(+document.getElementById('jd').value,jm<=6?31:jm<12?30:29);const [gy,gm,gd]=j2g(jy,jm,jd);
+    S.start=`${gy}-${P(gm)}-${P(gd)}`;S.edit=false;const i=idxToday();S.week=i>=0&&i<49?34+Math.floor(i/7):i>=49?40:34;save();render();return}
+  const t=e.target.closest('[data-t]');if(t){S.tab=t.dataset.t;render();return}
+  const w=e.target.closest('[data-w]');if(w){S.week=+w.dataset.w;save();render();return}
+  if(e.target.id==='reset'&&confirm('همه پیشرفت پاک شود؟')){S.done={};save();render()}
+  if(e.target.id==='tg'){const n=Date.now();
+    if(!cur){cur=n;tick=setInterval(()=>{const el=document.getElementById('tm');if(el)el.textContent=mmss((Date.now()-cur)/1000)},500)}
+    else{const last=log[log.length-1];log.push({s:cur,dur:(n-cur)/1000,gap:last?(cur-last.s)/1000:null});cur=null;clearInterval(tick)}
+    save();render()}
+  if(e.target.id==='clr'){log=[];save();render()}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.done[k]=e.target.checked;save();
+  if(k.startsWith('bag.')){head();return}render()});
+S.week=W.some(v=>v.w===S.week)?S.week:34;
+{const p=pos();if(p)S.week=p.w}
+render();
+let dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst').hidden=false});
+window.addEventListener('appinstalled',()=>{document.getElementById('inst').hidden=true});
+document.addEventListener('click',e=>{const id=e.target.id;
+  if(id==='inst'&&dp){dp.prompt();dp=null;e.target.hidden=true}
+  if(id==='rs')document.getElementById('rsf').click();
+  if(id==='bk'){const d={v:1,done:S.done,week:S.week,start:S.start,fm:S.fm,cur:S.cur,ct:log,cc:cur};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));
+    a.download='birth-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+});
+document.getElementById('rsf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d.done!=='object')throw 0;
+    if(!confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟'))return;
+    localStorage.setItem(KEY,JSON.stringify({done:d.done,week:d.week||34,start:d.start||null,fm:d.fm||[],cur:d.cur||null,ct:d.ct||[],cc:d.cc||null}));location.reload()}
+    catch(x){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f);e.target.value=''});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+</script>
+</body>
+</html>
