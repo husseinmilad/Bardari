@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate and package static PWA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate app files
+        run: |
+          test -s index.html
+          test -s sw.js
+          test -s manifest.webmanifest
+          node --check <(sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d')
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path('manifest.webmanifest').read_text())
+          assert manifest['start_url'] == './'
+          assert manifest['display'] == 'standalone'
+          for name in ('icon-192.png', 'icon-512.png', 'apple-touch-icon.png'):
+              data = Path(name).read_bytes()
+              assert data.startswith(b'\x89PNG\r\n\x1a\n'), name
+          PY
+
+      - name: Package static PWA
+        run: zip -r birth-companion-pwa.zip index.html manifest.webmanifest sw.js icon-192.png icon-512.png apple-touch-icon.png README.md README.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: birth-companion-pwa
+          path: birth-companion-pwa.zip
+          if-no-files-found: error
+          retention-days: 14
